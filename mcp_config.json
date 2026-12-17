@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "smriti": {
+      "url": "https://mcp.bhedan.com/smriti/mcp",
+      "timeoutSeconds": 240
+    }
+  }
+}

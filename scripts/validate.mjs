@@ -285,8 +285,50 @@ if (existsSync(join(ROOT, overlayPath))) {
   }
 } else err(`${overlayPath}: missing (Antigravity per-server timeout not set)`);
 
+// ---- Antigravity native MCP config (root mcp_config.json) ----
+{
+  const nativePath = "mcp_config.json";
+  const nativeFile = loadJson(nativePath);
+  if (nativeFile.missing) err(`${nativePath}: missing (Antigravity native MCP server config)`);
+  else if (nativeFile.value !== undefined) {
+    const n = nativeFile.value;
+    if (!isObj(n)) err(`${nativePath}: top-level value must be an object`);
+    else if (!isObj(n.mcpServers)) err(`${nativePath}: mcpServers must be an object`);
+    else {
+      ok(`${nativePath}: valid JSON object`);
+      const srv = n.mcpServers.smriti;
+      if (!isObj(srv)) err(`${nativePath}: server "smriti" is required`);
+      else {
+        const expectedUrl = isObj(mcp.mcpServers) && isObj(mcp.mcpServers.smriti)
+          ? mcp.mcpServers.smriti.url : undefined;
+        if (!isStr(srv.url)) err(`${nativePath}: smriti.url must be a string`);
+        else if (srv.url !== expectedUrl)
+          err(`${nativePath}: smriti.url must equal mcp.json smriti.url ("${expectedUrl}")`);
+        else ok(`${nativePath}: smriti.url matches mcp.json`);
+        function findForbidden(obj, path) {
+          if (!isObj(obj)) return null;
+          for (const [k, v] of Object.entries(obj)) {
+            const lc = k.toLowerCase();
+            if (lc === "headers" || lc === "clientid" || lc === "clientsecret")
+              return `${path}.${k}`;
+            const nested = findForbidden(v, `${path}.${k}`);
+            if (nested) return nested;
+          }
+          return null;
+        }
+        const bad = findForbidden(srv, "smriti");
+        if (bad) err(`${nativePath}: ${bad} is not allowed (OAuth uses DCR; no headers or pre-registered client)`);
+        else ok(`${nativePath}: no headers, clientId or clientSecret`);
+        if (typeof srv.timeoutSeconds !== "number" || !(srv.timeoutSeconds >= 180))
+          err(`${nativePath}: smriti.timeoutSeconds must be a number >= 180`);
+        else ok(`${nativePath}: smriti.timeoutSeconds = ${srv.timeoutSeconds} (>= 180)`);
+      }
+    }
+  }
+}
+
 // ---- Multi-tool safety ----
-for (const bad of [".mcp.json", "AGENTS.md", ".claude-plugin", ".cursor-plugin", ".antigravity-plugin", ".codex-plugin", "mcp_config.json"]) {
+for (const bad of [".mcp.json", "AGENTS.md", ".claude-plugin", ".cursor-plugin", ".antigravity-plugin", ".codex-plugin"]) {
   if (existsSync(join(ROOT, bad))) err(`${bad}: must not exist at plugin root (multi-tool safety)`);
 }
 ok("multi-tool safety: no root .mcp.json, AGENTS.md or foreign manifests");

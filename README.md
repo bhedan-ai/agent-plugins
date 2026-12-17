@@ -13,6 +13,8 @@ OAuth from the Smriti server and asks you to sign in with Bhedan.
 
 - **Google Antigravity:** `agy plugin install https://github.com/bhedan-ai/agent-plugins`,
   or from a local checkout: `agy plugin install ./bhedan-smriti`.
+  On Windows, close the Antigravity app before running `agy plugin install` (the install cannot replace files while the app is open).
+  After installing, open the plugin's MCP tab and choose Sign in for smriti.
 - **GitHub Copilot / VS Code:** add the published repository as a plugin
   marketplace/source per the VS Code agent plugins docs (`chat.plugins.marketplaces`
   for a marketplace source, or `chat.pluginLocations` / install from source for
@@ -38,7 +40,8 @@ Smriti answers can take up to 180 seconds. The Antigravity overlay sets
 
 ```
 plugin.json                              # Agent Plugins manifest
-mcp.json                                 # Smriti remote MCP server
+mcp.json                                 # Smriti remote MCP server (Agent Plugins)
+mcp_config.json                          # Smriti remote MCP server (Antigravity native)
 skills/bhedan-smriti-secure-code/        # Skill v9.3 (verbatim)
 com.google.antigravity/mcp_config.json   # Antigravity timeout overlay
 scripts/validate.mjs                     # Local JSON/layout validator
