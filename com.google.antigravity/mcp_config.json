@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "smriti": {
+      "timeoutSeconds": 240
+    }
+  }
+}
