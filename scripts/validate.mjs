@@ -51,8 +51,7 @@ else if (pluginFile.value !== undefined) {
     ok("plugin.json: valid JSON object");
     const allowed = new Set([
       "$schema", "name", "displayName", "version", "description", "author",
-      "homepage", "repository", "license", "privacyPolicyUrl",
-      "termsOfServiceUrl", "keywords", "extensions",
+      "homepage", "repository", "license", "keywords", "extensions",
     ]);
     for (const k of Object.keys(plugin)) {
       if (!allowed.has(k)) err(`plugin.json: unknown top-level field "${k}" (closed schema)`);
@@ -83,7 +82,12 @@ else if (pluginFile.value !== undefined) {
         err(`plugin.json: ${f} must be a string`);
     }
     if (plugin.version !== "2.4.0") err('plugin.json: version must be "2.4.0"');
-    if (plugin.displayName !== "Bhedan smriti") err('plugin.json: displayName must be "Bhedan smriti"');
+    if (plugin.displayName !== "Bhedan") err('plugin.json: displayName must be "Bhedan"');
+    if (plugin.license !== "MIT") err('plugin.json: license must be "MIT"');
+    if (plugin.repository !== "https://github.com/bhedan-ai/agent-plugins")
+      err('plugin.json: repository must be "https://github.com/bhedan-ai/agent-plugins"');
+    if (plugin.description !== "Security answers from Bhedan while you code: sign in with Bhedan, plus the bhedan-smriti-secure-code skill.")
+      err('plugin.json: description does not match the published text');
     if (plugin.author !== undefined) {
       if (!isObj(plugin.author))
         err("plugin.json: author must be an object with name/email/url strings");
@@ -98,7 +102,9 @@ else if (pluginFile.value !== undefined) {
     if (plugin.keywords !== undefined) {
       if (!Array.isArray(plugin.keywords) || !plugin.keywords.every(isStr))
         err("plugin.json: keywords must be an array of strings");
-    }
+      else if (JSON.stringify(plugin.keywords) !== JSON.stringify(["security", "secure-coding", "mcp", "bhedan", "smriti"]))
+        err('plugin.json: keywords must be ["security","secure-coding","mcp","bhedan","smriti"]');
+    } else err("plugin.json: keywords is required by this package brief");
     if (plugin.extensions !== undefined) {
       if (!isObj(plugin.extensions) || !Object.values(plugin.extensions).every(isObj))
         err("plugin.json: extensions must be an object of objects");
@@ -300,6 +306,27 @@ function walk(dir) {
 }
 walk(ROOT);
 ok("containment: no symlinks or external paths");
+
+// ---- No unpublished placeholders in packaged files ----
+{
+  const PLACEHOLDER = ["OWN", "ER"].join("");
+  let checked = 0;
+  function scan(dir) {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === ".git" || e.name === ".lane-inputs" || e.name === ".lane-out") continue;
+      const full = join(dir, e.name);
+      if (e.isDirectory()) scan(full);
+      else if (e.isFile()) {
+        checked++;
+        if (readFileSync(full, "utf8").includes(PLACEHOLDER))
+          err(`${relative(ROOT, full)}: contains placeholder "${PLACEHOLDER}"`);
+      }
+    }
+  }
+  scan(ROOT);
+  if (!errors.some((e) => e.includes(`placeholder "${PLACEHOLDER}"`)))
+    ok(`no placeholders: ${checked} packaged files contain no "${PLACEHOLDER}"`);
+}
 
 // ---- Report ----
 for (const p of passes) console.log(`PASS  ${p}`);

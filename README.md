@@ -1,4 +1,4 @@
-# Bhedan smriti
+# Bhedan
 
 Portable Agent Plugins package from Bhedan. It contains:
 
@@ -11,9 +11,8 @@ OAuth from the Smriti server and asks you to sign in with Bhedan.
 
 ## Install
 
-- **Google Antigravity:** `agy plugin install https://github.com/OWNER/agent-plugins`
-  (replace `OWNER` with the published repository owner), or from a local
-  checkout: `agy plugin install ./bhedan-smriti`.
+- **Google Antigravity:** `agy plugin install https://github.com/bhedan-ai/agent-plugins`,
+  or from a local checkout: `agy plugin install ./bhedan-smriti`.
 - **GitHub Copilot / VS Code:** add the published repository as a plugin
   marketplace/source per the VS Code agent plugins docs (`chat.plugins.marketplaces`
   for a marketplace source, or `chat.pluginLocations` / install from source for
@@ -44,3 +43,7 @@ skills/bhedan-smriti-secure-code/        # Skill v9.3 (verbatim)
 com.google.antigravity/mcp_config.json   # Antigravity timeout overlay
 scripts/validate.mjs                     # Local JSON/layout validator
 ```
+
+## Licence
+
+The MIT licence covers the files in this repository; using the Smriti service needs a Bhedan account and is paid per question.
