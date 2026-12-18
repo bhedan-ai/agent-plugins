@@ -25,7 +25,7 @@ Bad: "How do I make my login, sign-up and password reset secure?" (five topics i
 ## 2. Profile picture upload
 
 Good:
-- "In a Flask app, how do I check that an uploaded profile picture really is an image and stop file-type tricks such as a script renamed to .jpg or an SVG with JavaScript?"
+- "In a Flask app, how do I check that an uploaded profile picture really is a picture and stop file-type tricks such as a script disguised with a picture file extension, or a vector graphic that carries script?"
 - "In a Flask app, how do I choose the stored filename and folder for user uploads so a crafted filename cannot cause path traversal or overwrite other files?"
 
 Bad: "Is file upload safe in Flask?" (no feature, no weakness)

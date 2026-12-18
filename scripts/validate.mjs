@@ -3,6 +3,7 @@
 // Agent Plugins 1.1.0 schemas/rules (plugin.json, mcp.json, skills/) plus the
 // documented Antigravity overlay. Uses only Node built-ins.
 import { readFileSync, readdirSync, statSync, existsSync, lstatSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, dirname, resolve, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -81,7 +82,7 @@ else if (pluginFile.value !== undefined) {
       if (plugin[f] !== undefined && !isStr(plugin[f]))
         err(`plugin.json: ${f} must be a string`);
     }
-    if (plugin.version !== "2.4.0") err('plugin.json: version must be "2.4.0"');
+    if (plugin.version !== "2.4.6") err('plugin.json: version must be "2.4.6"');
     if (plugin.displayName !== "Bhedan") err('plugin.json: displayName must be "Bhedan"');
     if (plugin.license !== "MIT") err('plugin.json: license must be "MIT"');
     if (plugin.repository !== "https://github.com/bhedan-ai/agent-plugins")
@@ -251,6 +252,105 @@ if (!existsSync(skillsDir) || !statSync(skillsDir).isDirectory()) {
     err("skills/bhedan-smriti-secure-code/SKILL.md: required skill missing");
   if (!existsSync(join(skillsDir, "bhedan-smriti-secure-code", "references")))
     err("skills/bhedan-smriti-secure-code/references: missing");
+}
+
+// ---- Plugin-only skill: exact plugin3 content (no CLI commands) ----
+{
+  const SKILL_DIR = "skills/bhedan-smriti-secure-code";
+  const EXPECTED = {
+    "SKILL.md": "c60ee119d36c70c5821885a416a93d8e0c644d3ce47dbec69037eb891aa2e8dd",
+    "references/detect-stack.md": "c09a2d7bbecea013e3b0628b6d2b0cd4f88f7c5437146dd9653aa5ea50b7f8af",
+    "references/examples/ai-agents.md": "bfad8531c4e148173239dae98248a745c859251c14692042273781de09d535a8",
+    "references/examples/android.md": "fe90b43d4ea5a90ac4af95a42679743e98b4fb6036f3b294d5fb16f541ec1947",
+    "references/examples/api.md": "033a9b6681e867bcfd3f1bfcf5de114082d5745910ed03242f382c09e68f1726",
+    "references/examples/browser-extensions.md": "0ed6e9c9192f91831ecffa53667995cd6b0a13ea4cff232a08d5260f130b0939",
+    "references/examples/cicd.md": "cfc2e44837f63aeb12f1632a7c5bbe089820cad72d5f040e4ea00b91d8a0caa1",
+    "references/examples/cli.md": "6e1fa0801ac902d6485478caa2d00bde772aad67b89c315b709b88f9fe33923b",
+    "references/examples/cloud-iac.md": "6526081e054bc3f2492c9da30dc7d2310302c7f9c23c6c37ddc78ae0a17cb3a3",
+    "references/examples/cross-platform-mobile.md": "f3eb56163d7aaa72fb894ad554f3c3815c34ab206a79d533d7675f9cb6c185d5",
+    "references/examples/data-ml.md": "94c6961dfc4ddbcf04a72f606499690eec52201dbfdaf5a18285d362b77a934a",
+    "references/examples/desktop.md": "1d795e78dc1eb5ebf40e8b493ef74f97bc5cbd99b11af1119cd48b6d1a584dc1",
+    "references/examples/game-backends.md": "6e739595ce5baf7578678d7b0cd062eb55bdd6d246566875cc411564a925ccf6",
+    "references/examples/ios.md": "3ee2d2555b12b6cce4d45811b54065d3579339ad89cc826ead371e3a08833537",
+    "references/examples/iot-firmware.md": "405465df478c831d6125b6f575ac8160d4e1c465f1289b32a39236946a94a412",
+    "references/examples/llm-apps.md": "4b3f5f249ac73412a6e24fc91e307bf9f7207300eb5cd6492e1d1cf94b4cafbb",
+    "references/examples/mcp-servers.md": "d3d0662ac04ce84b56717f3742b40dd18ccc3f665893229d26e75ae5cbfe94e8",
+    "references/examples/native-embedded.md": "24512d5a022dc36c74faa02765246bf88ef6c6a96894bef21e938ac04c11da0f",
+    "references/examples/smart-contracts.md": "0571032ae3d14716a4383da5b7d43e7d31fb03b193e626bba900b2ea01b0a0f6",
+    "references/examples/web.md": "7d08af3b59ea2565f573af5cf0f65b0c8c177991bde26d05e71b41b99bd2c95d",
+    "references/question-examples.md": "a3ee8a10f8fc3ef5d5f8ffd0dc85a26e40ecb7a68aceb5fc810e327aca786ae2",
+    "references/question-patterns.md": "2bb03322d6383193c2a34dd3899c2a90961dcedb7af4df5abef370a4d0ebde94",
+    "references/reply-reference.md": "13d1f22b665e3bb9cb2f742fa3b5954073afe165b8fa48a7a4c1f031b99e3093",
+  };
+  const skillRoot = join(ROOT, SKILL_DIR);
+  if (existsSync(skillRoot)) {
+    const actual = {};
+    (function collect(dir) {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, e.name);
+        if (e.isDirectory()) collect(full);
+        else if (e.isFile()) {
+          const rel = relative(skillRoot, full).split("\\").join("/");
+          actual[rel] = createHash("sha256").update(readFileSync(full)).digest("hex");
+        }
+      }
+    })(skillRoot);
+    const expectedNames = Object.keys(EXPECTED).sort();
+    const actualNames = Object.keys(actual).sort();
+    if (JSON.stringify(expectedNames) !== JSON.stringify(actualNames))
+      err(`skills: plugin3 skill file set mismatch (expected ${expectedNames.length} files, found ${actualNames.length})`);
+    else {
+      let hashMismatch = 0;
+      for (const rel of expectedNames)
+        if (actual[rel] !== EXPECTED[rel]) {
+          hashMismatch++;
+          err(`${SKILL_DIR}/${rel}: sha256 does not match the plugin3 skill`);
+        }
+      if (hashMismatch === 0)
+        ok(`skill hashes: all ${expectedNames.length} files match the plugin3 skill zip`);
+    }
+  }
+  // No CLI commands anywhere under skills/.
+  let cliHits = 0;
+  let skillFiles = 0;
+  (function scanCli(dir) {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, e.name);
+      if (e.isDirectory()) scanCli(full);
+      else if (e.isFile()) {
+        skillFiles++;
+        const txt = readFileSync(full, "utf8");
+        if (/npx|@bhedan\/cli/i.test(txt)) {
+          cliHits++;
+          err(`${relative(ROOT, full)}: must not mention npx or @bhedan/cli (plugin-only skill)`);
+        }
+      }
+    }
+  })(skillsDir);
+  if (cliHits === 0)
+    ok(`plugin-only skill: ${skillFiles} files under skills/ contain no npx or @bhedan/cli`);
+}
+
+// ---- README privacy, terms and version ----
+{
+  const readme = existsSync(join(ROOT, "README.md")) ? readFileSync(join(ROOT, "README.md"), "utf8") : "";
+  function sectionBody(heading) {
+    const m = new RegExp(`^## ${heading}\\s*$`, "m").exec(readme);
+    if (!m) return null;
+    const rest = readme.slice(m.index + m[0].length);
+    const next = rest.search(/^## /m);
+    return (next === -1 ? rest : rest.slice(0, next)).trim();
+  }
+  const PRIVACY = "To produce an answer, the short question Claude sends about your code goes to Bhedan, which uses AI models and a web search service to answer it. The skill tells Claude never to send secrets or whole files. Bhedan saves answers for reuse, with a copy of the question in which things that look like keys or email addresses are replaced (some can be missed), and keeps usage records for your account. Bhedan's Privacy Policy explains what is stored and for how long: https://bhedan.com/privacy-policy/";
+  const privacy = sectionBody("Privacy");
+  if (privacy === null) err("README.md: missing ## Privacy section");
+  else if (privacy !== PRIVACY) err("README.md: ## Privacy body does not match the approved text exactly");
+  else ok("README.md: ## Privacy body matches the approved text");
+  const TERMS = "Terms of service: https://bhedan.com/terms-and-conditions/";
+  const terms = sectionBody("Terms");
+  if (terms === null) err("README.md: missing ## Terms section");
+  else if (terms !== TERMS) err("README.md: ## Terms body does not match the required line");
+  else ok("README.md: ## Terms body matches the required line");
 }
 
 // ---- Antigravity overlay (com.google.antigravity/mcp_config.json) ----

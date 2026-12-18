@@ -2,7 +2,7 @@
 
 Smriti's reply depends on the platform: each has its own sinks and its own weakness list. This file maps the files you can see in the project to a platform and to the examples file to open.
 
-Use the project's manifests and build files only. Do not open the user's agent settings or MCP configuration (`~/.claude.json`, `settings.json`, `config.toml`, `mcp_config.json` and the like) to work out the platform; those may hold the user's key. If the user names the platform, use that.
+Use the project's manifests and build files only. Do not open the user's agent settings or MCP configuration (the agent's own MCP or tool settings files) to work out the platform; those may hold the user's key. If the user names the platform, use that.
 
 | Project file or signal | Platform | Open |
 |---|---|---|

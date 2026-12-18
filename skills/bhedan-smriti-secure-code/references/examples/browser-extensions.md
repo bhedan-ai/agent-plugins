@@ -37,7 +37,7 @@ Bad: "Review my popup page for XSS and check permissions too. [HTML file]" (two 
 ## 5. Checking web-accessible resources (web-accessible resources)
 
 The verify question states the current manifest rule and asks if it is enough.
-Good: "In a Manifest V3 extension, web_accessible_resources lists only one image for matching pages. Is that enough to prevent web-accessible resources exposure, and how do I test it?"
+Good: "In a Manifest V3 extension, web_accessible_resources lists only one static file for matching pages. Is that enough to prevent web-accessible resources exposure, and how do I test it?"
 
 Bad: "Is web_accessible_resources safe?" (no stack, no feature)
 

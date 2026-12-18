@@ -21,6 +21,7 @@ OAuth from the Smriti server and asks you to sign in with Bhedan.
   a local checkout), then install `bhedan-smriti`.
 - **Cursor:** install from a marketplace that lists the repository once listed;
   for local testing the documented folder is `~/.cursor/plugins/local/bhedan-smriti`.
+  Works in the Cursor editor window. Cursor's Agents window currently shows 0 tools for this plugin (a Cursor issue); to use Smriti there, run `npx -y @bhedan/cli init --agent cursor`. If both are set up, Cursor shows one Smriti with a switch to choose the source.
 - **ChatGPT / Codex:** install from a marketplace that lists the repository once
   listed. For local testing, copy this folder to `~/.codex/plugins/bhedan-smriti`
   and add an entry to `~/.agents/plugins/marketplace.json` as documented for
@@ -46,6 +47,14 @@ skills/bhedan-smriti-secure-code/        # Skill v9.3 (verbatim)
 com.google.antigravity/mcp_config.json   # Antigravity timeout overlay
 scripts/validate.mjs                     # Local JSON/layout validator
 ```
+
+## Privacy
+
+To produce an answer, the short question Claude sends about your code goes to Bhedan, which uses AI models and a web search service to answer it. The skill tells Claude never to send secrets or whole files. Bhedan saves answers for reuse, with a copy of the question in which things that look like keys or email addresses are replaced (some can be missed), and keeps usage records for your account. Bhedan's Privacy Policy explains what is stored and for how long: https://bhedan.com/privacy-policy/
+
+## Terms
+
+Terms of service: https://bhedan.com/terms-and-conditions/
 
 ## Licence
 

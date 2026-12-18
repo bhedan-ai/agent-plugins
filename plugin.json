@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bhedan-smriti",
   "displayName": "Bhedan",
-  "version": "2.4.0",
+  "version": "2.4.6",
   "description": "Security answers from Bhedan while you code: sign in with Bhedan, plus the bhedan-smriti-secure-code skill.",
   "author": {
     "name": "Bhedan"

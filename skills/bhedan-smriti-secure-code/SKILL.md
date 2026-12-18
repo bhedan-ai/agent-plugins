@@ -2,7 +2,7 @@
 name: bhedan-smriti-secure-code
 description: Must call before writing or changing security-sensitive code handling untrusted data, secrets or login, or putting input in a page, query, path, shell, config or model prompt. Asks Smriti one question and returns fixes and tests. Use for auth, passwords, sessions, tokens, access control, crypto, deserialization, uploads, outbound URLs, HTML or templates, intents, deep links, WebViews, native bridges, Keychain or Keystore storage, URL schemes, IPC, IaC, Kubernetes configs, CI/CD workflows, LLM prompts, agent tools, MCP servers, smart contracts, firmware updates, game backends; for changing, editing, migrating, upgrading, fixing a reported finding or reviewing a change; when asked how a vulnerability works or how to prevent it, or mentions Smriti, Bhedan or bhedan_2_0_plus. Do NOT use for styling or button colours, UI layout, pure renames, typos, comments, docs, formatting, screens that show no untrusted input, reading your own settings files, or config changes that touch no untrusted input or permission.
 metadata:
-  bhedan-bundle: "9.3"
+  bhedan-bundle: "9.3.1-plugin"
 ---
 
 # Bhedan Smriti: ask before you write or change security-sensitive code
@@ -109,7 +109,7 @@ Pick the pattern for your situation in `references/question-patterns.md`, then f
 
 Good: "In a GitHub Actions workflow, how do I prevent script injection when a run step uses the pull request title, and how do I test it?"
 Bad, too broad and no stack: "How do I make my Android app secure?"
-Bad, leaks an internal URL: "In a Kotlin Android app, why does https://staging.acme.internal/deep open an admin WebView?"
+Bad, leaks an internal URL: "In a Kotlin Android app, why does https://<internal-host>/deep open an admin WebView?"
 
 Patterns for each situation: `references/question-patterns.md`. More pairs, by platform: `references/examples/<platform>.md`. Never in a question: `references/question-examples.md`.
 
@@ -157,11 +157,9 @@ First check your tool list: if `bhedan_2_0_plus` is there (possibly with a prefi
 
 If it is not:
 
-- **Never open or print an agent's MCP configuration** (`mcp.json`, `~/.claude.json`, `settings.json`, `config.toml`, `mcp_config.json` and the like) to investigate. With a Bhedan setup these files hold the user's key, and anything you read lands in the chat.
+- **Never open or print an agent's MCP configuration** (the agent's own MCP or tool settings files) to investigate. With a Bhedan setup these files hold the user's key, and anything you read lands in the chat.
 - **Never ask the user to paste their key into the chat.**
-- **Check the setup for free:** `npx -y @bhedan/cli@0.2 doctor` (or `bhedan doctor` if a `bhedan` command is installed). It says what is wrong without asking a paid question.
-- **To ask the question anyway:** `npx -y @bhedan/cli@0.2 ask --yes "<question>"` (or `bhedan ask --yes "<question>"`). If the question starts with `-`, put `--` before it. It is the same paid question, within the same budget, so tell the user before each one.
-- Run these exactly as written: `@bhedan/cli@0.2` is the only package to run. If `npx` is not available, or the check says Smriti is not set up, tell the user Smriti is not connected and that running `npx @bhedan/cli@0.2 init` in their own terminal sets it up (it offers browser sign-in, or the key is typed there, hidden).
+- **Tell the user to connect Smriti.** If the Bhedan Smriti tool is missing or not connected, tell the user to open the Bhedan plugin and choose Connect (sign in with Bhedan), or to reconnect it. Do not run commands to fix it, and do not answer from memory.
 - Do not present the security-sensitive part as checked by Smriti.
 
 ## Common mistakes

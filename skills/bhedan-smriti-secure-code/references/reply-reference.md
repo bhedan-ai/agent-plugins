@@ -66,14 +66,14 @@ The reply never contains sources, links, report numbers or names of organisation
 
 | what you see | meaning | what to do |
 |---|---|---|
-| HTTP 401, or the server shows as failed, "loading", "needs sign-in" or "auth required" | the key is missing, wrong or revoked (Smriti has no sign-in page) | Stop calling. Tell the user to run `npx -y @bhedan/cli@0.2 doctor` (free), or to check the key in the assistant's MCP settings, or to make a new one at app.bhedan.com/keys. Never open the config file yourself and never ask for the key in the chat. |
+| HTTP 401, or the server shows as failed, "loading", "needs sign-in" or "auth required" | not signed in, or the sign-in expired or was revoked | Stop calling. Tell the user to open the Bhedan plugin and choose Connect, then Approve on the Bhedan page. Contact Bhedan support if it keeps failing. Never open the config file yourself and never ask the user to paste a key or token into the chat. |
 | a tool result with `isError: true` whose message is about credit or balance | the account's balance is too low for this question | Tell the user the balance is too low and do not retry. Go on with standard practice, and list the points you could not check. |
 | a tool result with `isError: true` saying the key was no longer valid when the question finished | the key was revoked during the call | Treat it like 401. |
 | HTTP 429 with `Retry-After: <seconds>` | too many requests, or too many questions in flight on this key | Wait that many seconds, then send it once more. Keep to one call at a time. |
 | HTTP 503 with `Retry-After` | the service is briefly unavailable | Wait, then retry once at most. |
 | a tool result with `isError: true` and the text "The service could not answer right now. Try again later." | a temporary failure | Same as `unavailable`: retry the same question once. |
 | JSON-RPC error `-32602` | the request is malformed; `data.problem` names the fault (`required`, `wrong_type`, `empty`, `too_long`, `unknown_field`, `unknown_tool`) | Fix the request (a single `question` field, 1 to 1000 characters). Do not resend it unchanged. |
-| HTTP 404, 405, 411 or 413 | wrong address (a trailing slash is wrong), not POST, no Content-Length, or a body over 64 KiB | A setup problem, not a question problem. Tell the user to run `npx -y @bhedan/cli@0.2 doctor` (free). |
+| HTTP 404, 405, 411 or 413 | wrong address (a trailing slash is wrong), not POST, no Content-Length, or a body over 64 KiB | A setup problem, not a question problem. Tell the user to remove and re-add the Bhedan plugin. |
 | the call times out on your side | your client stopped waiting; the question may still be running | Retry the SAME question once; never reword or broaden it. Tell the user that answers can take about three minutes and the tool timeout should be 180 seconds or more. |
 
 ## Money and limits

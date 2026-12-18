@@ -72,7 +72,7 @@ Bad: "In a Python LLM app, how do I prevent sensitive information disclosure and
 ## 7. Image inputs (prompt injection through images)
 
 Good [review]:
-- "In a multimodal Python app, a change lets users upload screenshots that are passed to the model along with a help request. Which prompt injection weakness should I check for, and how do I test it?"
+- "In a multimodal Python app, a change lets users upload images of their problem that are passed to the model along with a help request. Which prompt injection weakness should I check for, and how do I test it?"
 
 Good [verify]:
 - "In a Python app that sends user-uploaded images to a vision model, the image text is described in the prompt as untrusted. Is that enough to prevent prompt injection through images, and how do I test it?"
