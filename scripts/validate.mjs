@@ -341,7 +341,7 @@ if (!existsSync(skillsDir) || !statSync(skillsDir).isDirectory()) {
     const next = rest.search(/^## /m);
     return (next === -1 ? rest : rest.slice(0, next)).trim();
   }
-  const PRIVACY = "To produce an answer, the short question Claude sends about your code goes to Bhedan, which uses AI models and a web search service to answer it. The skill tells Claude never to send secrets or whole files. Bhedan saves answers for reuse, with a copy of the question in which things that look like keys or email addresses are replaced (some can be missed), and keeps usage records for your account. Bhedan's Privacy Policy explains what is stored and for how long: https://bhedan.com/privacy-policy/";
+  const PRIVACY = "To produce an answer, the short question your AI assistant sends about your code goes to Bhedan, which uses AI models and a web search service to answer it. The skill tells your AI assistant never to send secrets or whole files. Bhedan saves answers for reuse, with a copy of the question in which things that look like keys or email addresses are replaced (some can be missed), and keeps usage records for your account. Bhedan's Privacy Policy explains what is stored and for how long: https://bhedan.com/privacy-policy/";
   const privacy = sectionBody("Privacy");
   if (privacy === null) err("README.md: missing ## Privacy section");
   else if (privacy !== PRIVACY) err("README.md: ## Privacy body does not match the approved text exactly");
