@@ -1,6 +1,15 @@
 # Bhedan
 
-Portable Agent Plugins package from Bhedan. It contains:
+[Bhedan Smriti](https://bhedan.com/smriti/) is a security knowledge service for code. Your coding agent asks before it
+writes risky code. Smriti answers with how to fix the weakness and how to test the fix, or says plainly that it has no
+reliable answer.
+
+Each question is paid from prepaid credits: $0.01 to $0.30. See [pricing](https://bhedan.com/pricing/).
+Answers are written by an AI model and can be wrong or out of date; check them before you rely on them.
+
+Bhedan is a product by [Tips to Secure](https://tipstosecure.com/).
+
+This is the portable Agent Plugins package. It contains:
 
 - the `bhedan-smriti-secure-code` skill (v9.3), and
 - the Smriti MCP connector (`smriti`), a remote Streamable HTTP server at
@@ -15,13 +24,11 @@ OAuth from the Smriti server and asks you to sign in with Bhedan.
   or from a local checkout: `agy plugin install ./bhedan-smriti`.
   On Windows, close the Antigravity app before running `agy plugin install` (the install cannot replace files while the app is open).
   After installing, open the plugin's MCP tab and choose Sign in for smriti.
-- **GitHub Copilot / VS Code:** add the published repository as a plugin
-  marketplace/source per the VS Code agent plugins docs (`chat.plugins.marketplaces`
-  for a marketplace source, or `chat.pluginLocations` / install from source for
-  a local checkout), then install `bhedan-smriti`.
+- **GitHub Copilot / VS Code:** use Bhedan's setup tool instead of this plugin. It connects Copilot with a key, not with
+  this plugin's sign-in: `cd ~; npx -y @bhedan/cli@latest init --agent copilot`.
 - **Cursor:** install from a marketplace that lists the repository once listed;
   for local testing the documented folder is `~/.cursor/plugins/local/bhedan-smriti`.
-  Works in the Cursor editor window. Cursor's Agents window currently shows 0 tools for this plugin (a Cursor issue); to use Smriti there, run `npx -y @bhedan/cli init --agent cursor`. If both are set up, Cursor shows one Smriti with a switch to choose the source.
+  Works in the Cursor editor window. Cursor's Agents window currently shows 0 tools for this plugin (a Cursor issue); to use Smriti there, run `cd ~; npx -y @bhedan/cli@latest init --agent cursor`. If both are set up, Cursor shows one Smriti with a switch to choose the source.
 - **ChatGPT / Codex:** install from a marketplace that lists the repository once
   listed. For local testing, copy this folder to `~/.codex/plugins/bhedan-smriti`
   and add an entry to `~/.agents/plugins/marketplace.json` as documented for
